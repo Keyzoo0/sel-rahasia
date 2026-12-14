@@ -7,7 +7,7 @@
 Author : Zainul - Engineer PT. Elmecon Multikencana
 
 <p align="center">
-  <img src="docs/screenshots/02-zainul-marah.png" width="300" alt="Hantu Pak Zainul membentak Suci: LAPORAN... BELUM... DI-SAVE..." />
+  <img src="docs/hero-zainul-marah.png" width="420" alt="Hantu Pak Zainul membentak Suci: LAPORAN... BELUM... DI-SAVE..." />
 </p>
 <p align="center"><i>Tengah malam. Printer menyala sendiri. Pak Zainul muncul: "LAPORAN... BELUM... DI-SAVE..." — dan Suci gemetar.</i></p>
 
