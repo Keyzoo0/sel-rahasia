@@ -1,0 +1,69 @@
+{
+  "expo": {
+    "name": "Sel Rahasia",
+    "slug": "sel-rahasia",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.zainul.selrahasia",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#107C41",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS"
+      ],
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "name": "Sel Rahasia — Lembur Bareng Hantu",
+      "shortName": "Sel Rahasia",
+      "description": "Game belajar Excel horor-komedi: 100 level, 10 bab. Author : Zainul - Engineer PT. Elmecon Multikencana",
+      "themeColor": "#06090B",
+      "backgroundColor": "#06090B",
+      "lang": "id",
+      "output": "single",
+      "display": "standalone",
+      "orientation": "portrait"
+    },
+    "plugins": [
+      "expo-audio",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "minSdkVersion": 29,
+            "buildArchs": [
+              "arm64-v8a"
+            ],
+            "enableMinifyInReleaseBuilds": true,
+            "enableShrinkResourcesInReleaseBuilds": true
+          }
+        }
+      ],
+      "expo-asset"
+    ],
+    "backgroundColor": "#0E1712",
+    "extra": {
+      "eas": {
+        "projectId": "dbe22e6a-465a-4ede-b819-1beec22423d5"
+      }
+    },
+    "owner": "keyzo"
+  }
+}

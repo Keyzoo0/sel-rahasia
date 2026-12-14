@@ -1,0 +1,87 @@
+// Bab 9 · Audit Tengah Malam — data kotor, error, duplikat, persen.
+// Author : Zainul - Engineer PT. Elmecon Multikencana
+import type { Def } from './kit';
+
+export const BAB9: Def[] = [
+  {
+    t: 'Pembagian Gaib', k: 'IFERROR',
+    g: 'D2 = Nilai ÷ Qty. Jika error (Qty 0), tampilkan 0. Isi ↓ sampai D5.',
+    d: [['Barang', 'Nilai', 'Qty', 'Per unit'], ['Laptop', 15000, 2], ['Kamera', 4200, 0], ['Rak', 2100, 3], ['Proyektor', 6100, 0]], w: [1.1, 0.9, 0.6, 1], f: { B: 'ribuan', D: 'ribuan' },
+    s: { D2: '=IFERROR(B2/C2,0)' }, fill: 'D2:D5',
+    i: ['N:Bab 9. Audit dimulai pukul 00.00. Pintu kantor terkunci dari luar.', 'r:Barang yang Qty-nya 0 bikin #DIV/0!. Laporan audit tidak boleh ada error.', 'z:Error. Satu-satunya hal yang lebih saya benci daripada merge cell.'],
+    v: ['r:Bersih. Tanpa #DIV/0!.', 'z:Qty 0 tapi nilainya ada. Barang yang dicatat tapi sudah tidak ada. Persis seperti saya.'],
+  },
+  {
+    t: 'Belum Diisi', k: 'IF + ISBLANK',
+    g: 'C2: "BELUM" jika B2 kosong, selain itu "OK". Isi ↓ sampai C6.',
+    d: [['Berkas', 'Paraf', 'Cek'], ['BAP-01', 'R'], ['BAP-02', null], ['BAP-03', 'J'], ['BAP-04', null], ['BAP-05', 'Z']], w: [1, 0.8, 0.9],
+    s: { C2: '=IF(ISBLANK(B2),"BELUM","OK")' }, fill: 'C2:C6',
+    i: ['r:Berkas audit harus diparaf. Tandai yang belum.', 'r:ISBLANK(sel) = TRUE kalau selnya kosong.', 'd:Berkas BAP-05 diparaf "Z". Kapan Bapak paraf?!', 'z:Tadi. Saat kamu berkedip.'],
+    v: ['r:Dua berkas belum diparaf. BAP-02 dan BAP-04.', 'z:Tinggalkan di meja. Saya paraf malam ini. Jangan kaget kalau tintanya merah.'],
+  },
+  {
+    t: 'Sel Kosong', k: 'COUNTBLANK',
+    g: 'Di B8, hitung berapa sel kosong di B2:B7.',
+    d: [['Saksi', 'Keterangan'], ['Jaya', 'Lihat bayangan'], ['Dimas', null], ['Rudi', null], ['Wati', 'Tidak tahu'], ['Zaki', null], ['Tono', 'Dengar suara'], ['Kosong', null]], w: [0.9, 1.5],
+    s: { B8: '=COUNTBLANK(B2:B7)' },
+    i: ['r:Berapa saksi yang belum memberi keterangan?', 'd:Saya belum, Bu. Saya trauma.', 'z:Rudi dan Zaki juga belum. Mereka menghindar. Seperti saya menghindari meeting jam 9 pagi waktu masih hidup.'],
+    v: ['r:Tiga orang. Dimas, kamu wajib isi besok.', 'd:Keterangan saya: "Saya melihat semuanya dan saya ingin pulang."'],
+  },
+  {
+    t: 'Yang Terisi', k: 'COUNTA',
+    g: 'Di B8, hitung berapa barang bukti yang sudah dicatat (sel tidak kosong) di B2:B7.',
+    d: [['No', 'Bukti'], [1, 'Topi'], [2, 'Kartu K-07'], [3, null], [4, 'Struk bakso'], [5, 'Kunci gudang'], [6, null], ['Total', null]], w: [0.7, 1.5],
+    s: { B8: '=COUNTA(B2:B7)' },
+    i: ['j:Barang bukti dari gudang sudah saya kumpulkan, Mbak.', 'r:COUNTA menghitung semua sel yang tidak kosong, teks maupun angka.'],
+    v: ['j:Empat bukti. Struk bakso itu dari Malang. Tanggal 07/07/2019.', 'z:Bakso saya! Mereka memakan bakso saya malam itu!', 'r:Fokus, Pak. Itu bukan kejahatan terbesarnya.'],
+  },
+  {
+    t: 'Data Kembar', k: 'COUNTIF + $ (duplikat)',
+    g: 'B2: "GANDA" jika kode A2 muncul lebih dari sekali di $A$2:$A$7, selain itu "-". Isi ↓.',
+    d: [['Kode', 'Cek'], ['INV-101'], ['INV-107'], ['INV-102'], ['INV-107'], ['INV-103'], ['INV-107']], w: [1.2, 1],
+    s: { B2: '=IF(COUNTIF($A$2:$A$7,A2)>1,"GANDA","-")' }, fill: 'B2:B7',
+    h: 'COUNTIF(seluruh daftar, kode ini) > 1 berarti kodenya muncul lebih dari sekali.',
+    i: ['d:Ada invoice yang dicairkan lebih dari sekali.', 'r:Hitung berapa kali kode itu muncul. Kalau lebih dari 1, tandai.'],
+    v: ['d:INV-107 tiga kali! Dicairkan tiga kali!', 'z:107. Seven. Lagi-lagi tujuh. Angka ini mengikuti saya ke mana-mana.'],
+  },
+  {
+    t: 'Angka atau Bukan', k: 'IF + ISNUMBER',
+    g: 'C2: "VALID" jika B2 berisi angka, selain itu "CEK". Isi ↓ sampai C6.',
+    d: [['Barang', 'Stok', 'Valid?'], ['Kabel', 40], ['Baut', 'banyak'], ['Lampu', 35], ['Kipas', '?'], ['Pipa', 15]], w: [0.9, 0.9, 0.9],
+    s: { C2: '=IF(ISNUMBER(B2),"VALID","CEK")' }, fill: 'C2:C6',
+    i: ['r:Siapa yang menulis stok "banyak"?!', 'z:Saya. Saya malas menghitung baut.', 'r:Pak, Bapak sudah tujuh tahun tidak ada kerjaan. Bisa dong menghitung baut.'],
+    v: ['r:Dua data harus dicek ulang.', 'z:Baiknya 1.348 buah. Saya hitung barusan. Sambil melayang.'],
+  },
+  {
+    t: 'Genap Ganjil', k: 'MOD',
+    g: 'B2: "GENAP" jika sisa bagi A2 dengan 2 sama dengan 0, selain itu "GANJIL". Isi ↓ sampai B6.',
+    d: [['No Rak', 'Jenis'], [12], [7], [20], [13], [44]], w: [0.9, 1],
+    s: { B2: '=IF(MOD(A2,2)=0,"GENAP","GANJIL")' }, fill: 'B2:B6',
+    i: ['j:Rak genap diperiksa saya, rak ganjil diperiksa Dimas.', 'd:Rak 13 ganjil... saya dapat rak 13?!', 'z:Rak 13 itu tempat saya menyimpan kenangan. Dan kecoak.'],
+    v: ['j:Dimas dapat 7 dan 13.', 'd:Dua angka paling sial dalam satu malam. Saya tulis surat wasiat dulu.'],
+  },
+  {
+    t: 'Selisih Mutlak', k: 'ABS',
+    g: 'D2 = selisih mutlak antara Sistem dan Fisik (tanpa minus). Isi ↓ sampai D5.',
+    d: [['Barang', 'Sistem', 'Fisik', 'Selisih'], ['Laptop', 12, 9], ['Kamera', 4, 6], ['Rak', 20, 20], ['Kursi', 30, 41]], w: [0.9, 0.8, 0.7, 0.8],
+    s: { D2: '=ABS(B2-C2)' }, fill: 'D2:D5',
+    i: ['r:Auditor tidak peduli lebih atau kurang. Selisih ya selisih.', 'r:ABS membuang tanda minus.'],
+    v: ['r:Kursi lebih 11. Dari mana kursi-kursi itu?', 'z:Saya ambil dari ruang rapat. Saya ingin tempat duduk saat menghantui. Pegal melayang terus.'],
+  },
+  {
+    t: 'Pemilik Tidak Dikenal', k: 'IFNA + VLOOKUP',
+    g: 'B2: cari nama pemilik kartu A2 di tabel D2:E4 (kunci $). Jika #N/A tulis "TIDAK DIKENAL". Isi ↓ sampai B5.',
+    d: [['Kartu', 'Pemilik', '', 'Kartu', 'Nama'], ['K-03', null, '', 'K-03', 'Tono'], ['K-07', null, '', 'K-11', 'Zaki'], ['K-11', null, '', 'K-21', 'Suci'], ['K-21']], w: [0.8, 1.2, 0.15, 0.8, 0.8],
+    s: { B2: '=IFNA(VLOOKUP(A2,$D$2:$E$4,2,FALSE),"TIDAK DIKENAL")' }, fill: 'B2:B5',
+    i: ['d:Kartu K-07 sudah dihapus dari database karyawan. Tapi masih dipakai.', 'r:IFNA hanya menangkap #N/A. Error lain tetap kelihatan, jadi lebih aman.'],
+    v: ['d:K-07 tidak dikenal sistem. Kartu siluman.', 'z:Kartu siluman dipakai manusia. Hantu asli tidak butuh kartu. Ironis.'],
+  },
+  {
+    t: 'Porsi Kerugian', k: 'Persen dari total + $', by: 'zainul',
+    g: 'C2 = B2 ÷ total B2:B6 (kunci $). Isi ↓ sampai C6. Format persen otomatis.',
+    d: [['Pelaku', 'Kerugian', 'Porsi'], ['Rudi', 4500], ['Zaki', 9000], ['Wati', 3000], ['Tono', 1500], ['Zainul', 0]], w: [1, 1, 0.9], f: { B: 'ribuan', C: 'pct' },
+    s: { C2: '=B2/SUM($B$2:$B$6)' }, fill: 'C2:C6',
+    i: ['z:Hasil audit. Siapa yang paling banyak mengambil?', 'r:Bagi tiap kerugian dengan totalnya. Kunci rentang total pakai F4.'],
+    v: ['z:Zaki 50%. Rudi 25%. Wati 16,7%.', 'z:Dan saya 0%. Akhirnya ada laporan yang membuktikan saya tidak bersalah.', 'N:Pintu kantor tiba-tiba terbuka. Zaki berdiri di sana. Bertopi. Membawa laptop.', 'Z:KAU...!', 'r:Suci. Selesaikan closing-nya. Sekarang. Kami tahan dia.'],
+  },
+];

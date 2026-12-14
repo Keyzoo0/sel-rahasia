@@ -1,0 +1,87 @@
+// Bab 2 · Bisikan Lantai 3 — logika IF/AND/OR.
+// Author : Zainul - Engineer PT. Elmecon Multikencana
+import type { Def } from './kit';
+
+export const BAB2: Def[] = [
+  {
+    t: 'Pulang atau Lembur', k: 'IF',
+    g: 'C2: tulis "LEMBUR" jika jam kerja > 8, selain itu "PULANG". Isi ↓ sampai C6.',
+    d: [['Nama', 'Jam', 'Status'], ['Ratna', 10], ['Dimas', 7], ['Jaya', 12], ['Rudi', 8], ['Suci', 9]], w: [1.2, 0.8, 1.3],
+    s: { C2: '=IF(B2>8,"LEMBUR","PULANG")' }, fill: 'C2:C6',
+    i: ['n:Malam kedua. Lift berhenti sendiri di Lantai 3. Pintunya terbuka. Tidak ada siapa-siapa.', 'r:Absen dulu. Siapa yang lembur hari ini?', 'r:IF itu seperti pertanyaan ya/tidak: IF(syarat, kalau benar, kalau salah).'],
+    v: ['r:Rudi tepat 8 jam, jadi PULANG. "Lebih dari" bukan "sama dengan".', 'z:Rudi... pulang. Hm. Saya akan mengunjunginya di mimpi.'],
+  },
+  {
+    t: 'Bonus Gaib', k: 'IF angka',
+    g: 'C2: bonus 50000 jika penjualan ≥ 100, selain itu 0. Isi ↓.',
+    d: [['Sales', 'Unit', 'Bonus'], ['Rudi', 120], ['Sinta', 95], ['Bayu', 100], ['Lina', 60], ['Andre', 150]], w: [1.1, 0.8, 1.2], f: { C: 'ribuan' },
+    s: { C2: '=IF(B2>=100,50000,0)' }, fill: 'C2:C6',
+    i: ['z:Bonus. Hanya untuk yang menjual 100 unit atau lebih.', 'd:Pak, kalau Bapak hantu, uang bonusnya dari mana?', 'z:Dari dompet yang tertinggal di kantor sejak 2019. Pertanyaan lain?', 'd:Tidak, Pak.'],
+    v: ['z:Bayu tepat 100. Dapat. Karena saya pakai >=, bukan >.', 'r:Pak Zainul ternyata teliti juga.', 'z:Saya mati gara-gara kurang teliti, Ratna.'],
+  },
+  {
+    t: 'Jangan ke Lantai 3', k: 'IF teks', by: 'jaya',
+    g: 'C2: "JANGAN" jika lokasinya "Lantai 3", selain itu "AMAN". Isi ↓.',
+    d: [['Tugas', 'Lokasi', 'Saran'], ['Ambil map', 'Lobi'], ['Cek AC', 'Lantai 3'], ['Fotokopi', 'Lantai 2'], ['Matikan lampu', 'Lantai 3'], ['Buang sampah', 'Gudang']], w: [1.3, 1.1, 1],
+    s: { C2: '=IF(B2="Lantai 3","JANGAN","AMAN")' }, fill: 'C2:C6',
+    i: ['j:Mbak, saya bikin daftar tugas. Tolong tandai mana yang aman.', ['Kenapa Lantai 3, Pak?', 'Saya berani kok, Pak.', 'j:Dulu ruangan Pak Zainul di sana. Kursinya masih suka muter sendiri.', 'j:Semua bilang begitu, Mbak. Sampai kursinya muter sendiri.'], 'r:Teks di dalam rumus WAJIB pakai tanda kutip: "Lantai 3".'],
+    v: ['j:Dua tugas di Lantai 3. Saya serahkan ke Dimas.', 'd:KENAPA SAYA?!', 'j:Kamu IT. Hantu itu kan semacam... bug.'],
+  },
+  {
+    t: 'Syarat Ganda', k: 'AND',
+    g: 'D2: "LOLOS" jika nilai ≥ 70 DAN hadir = "Ya", selain itu "GAGAL". Isi ↓.',
+    d: [['Calon', 'Nilai', 'Hadir', 'Hasil'], ['Ani', 85, 'Ya'], ['Budi', 90, 'Tidak'], ['Cici', 65, 'Ya'], ['Dedi', 70, 'Ya'], ['Eko', 50, 'Tidak']], w: [1, 0.8, 0.9, 1.1],
+    s: { D2: '=IF(AND(B2>=70,C2="Ya"),"LOLOS","GAGAL")' }, fill: 'D2:D6',
+    i: ['r:Rekrutmen satpam baru. Pak Jaya butuh teman jaga.', 'r:Syaratnya dua: nilai minimal 70 DAN hadir wawancara. Dua-duanya harus benar.', 'j:Tolong yang berani ya, Mbak. Yang terakhir lari waktu printer nyala sendiri.'],
+    v: ['r:Ani dan Dedi lolos.', 'z:Budi nilainya 90 tapi tidak hadir? Dia sudah saya temui. Dia memilih jalan lain.', 'j:Pak, tolong jangan menakut-nakuti calon karyawan.'],
+  },
+  {
+    t: 'Daftar Mencurigakan', k: 'OR',
+    g: 'D2: "CURIGA" jika shift "Malam" ATAU barang keluar > 10, selain itu "-". Isi ↓.',
+    d: [['Nama', 'Shift', 'Keluar', 'Cek'], ['Rudi', 'Pagi', 4], ['Tono', 'Malam', 2], ['Wati', 'Pagi', 15], ['Yusuf', 'Siang', 9], ['Zaki', 'Malam', 12]], w: [1, 0.9, 0.9, 1],
+    s: { D2: '=IF(OR(B2="Malam",C2>10),"CURIGA","-")' }, fill: 'D2:D6',
+    i: ['z:Barang hilang lagi. Saya curiga yang shift malam... atau yang bawa barang terlalu banyak.', 'd:Pak, yang paling sering shift malam itu... Bapak sendiri.', 'z:Saya tidak dihitung. Saya tidak punya kaki.'],
+    v: ['z:Tono, Wati, Zaki. Akan saya awasi dari langit-langit.', 'r:OR cukup satu syarat yang benar. Bedakan dengan AND, Suci.'],
+  },
+  {
+    t: 'Nilai Rapor Hantu', k: 'IF bertingkat',
+    g: 'C2: "A" jika ≥ 80, "B" jika ≥ 60, selain itu "C". Isi ↓.',
+    d: [['Karyawan', 'Skor', 'Nilai'], ['Ratna', 95], ['Dimas', 58], ['Jaya', 72], ['Rudi', 80], ['Suci', 88]], w: [1.2, 0.8, 0.9],
+    s: { C2: '=IF(B2>=80,"A",IF(B2>=60,"B","C"))' }, fill: 'C2:C6',
+    h: 'IF di dalam IF: =IF(skor>=80,"A",IF(skor>=60,"B","C")). Kurung tutup otomatis kalau lupa.',
+    i: ['z:Penilaian kinerja tahunan. Saya yang menilai. Dari alam baka.', 'd:Pak, apa ada nilai D?', 'z:Ada. D untuk "Dihantui". Tapi tidak saya pakai tahun ini.'],
+    v: ['d:Saya dapat C...', 'z:Skormu 58. Dua poin lagi, Dimas. Kurangi kabur jam 23.59.', 'd:Saya kabur KARENA Bapak!'],
+  },
+  {
+    t: 'Upah Lembur', k: 'IF + hitungan',
+    g: 'C2: jika jam > 8, upah = (jam − 8) × 25000, selain itu 0. Isi ↓.',
+    d: [['Nama', 'Jam', 'Upah'], ['Ratna', 11], ['Dimas', 8], ['Jaya', 14], ['Rudi', 6], ['Suci', 13]], w: [1.1, 0.8, 1.2], f: { C: 'ribuan' },
+    s: { C2: '=IF(B2>8,(B2-8)*25000,0)' }, fill: 'C2:C6',
+    i: ['r:Upah lembur: 25 ribu per jam, di atas 8 jam.', 'j:Saya 14 jam, Bu. Enam jam lembur. Sebagian besar ditemani beliau.', 'z:Saya tidak minta digaji. Cukup dikirimi doa dan laporan tanpa error.'],
+    v: ['r:Suci dapat 125 ribu. Jangan habiskan buat beli dupa.', 'j:Saya 150 ribu! Bisa beli garam sekarung.'],
+  },
+  {
+    t: 'Pintu Mana yang Dibuka', k: 'AND + OR',
+    g: 'D2: "SELIDIKI" jika dibuka > 5 kali DAN ruangnya "Gudang" atau "Basement", selain itu "OK". Isi ↓.',
+    d: [['Pintu', 'Ruang', 'Dibuka', 'Aksi'], ['P1', 'Gudang', 9], ['P2', 'Lobi', 12], ['P3', 'Basement', 7], ['P4', 'Basement', 3], ['P5', 'Gudang', 2]], w: [0.7, 1.2, 0.9, 1.2],
+    s: { D2: '=IF(AND(C2>5,OR(B2="Gudang",B2="Basement")),"SELIDIKI","OK")' }, fill: 'D2:D6',
+    i: ['N:Log kartu akses menunjukkan pintu dibuka berkali-kali tengah malam.', 'd:Saya cek sistemnya. Ada yang buka pintu gudang tanpa kartu.', 'z:Bukan saya. Saya lewat tembok.'],
+    v: ['d:P1 dan P3. Gudang dan basement.', 'z:Basement... jangan ke sana dulu. Belum waktunya.', 'r:Itu kalimat paling tidak menenangkan yang pernah saya dengar.'],
+  },
+  {
+    t: 'Naik atau Turun', k: 'IF tiga hasil',
+    g: 'D2: "NAIK" jika Okt > Sep, "TURUN" jika Okt < Sep, selain itu "SAMA". Isi ↓.',
+    d: [['Barang', 'Sep', 'Okt', 'Tren'], ['Lilin', 40, 65], ['Dupa', 30, 30], ['Senter', 12, 8], ['Garam', 5, 50], ['Kopi', 80, 60]], w: [1, 0.8, 0.8, 1],
+    s: { D2: '=IF(C2>B2,"NAIK",IF(C2<B2,"TURUN","SAMA"))' }, fill: 'D2:D6',
+    i: ['r:Pembelian bulan ini aneh. Bandingkan September dan Oktober.', 'j:Garam naik sepuluh kali lipat. Itu saya. Maaf.'],
+    v: ['r:Kopi turun. Pantas semua orang lemas.', 'z:Saya tidak minum kopi. Saya minum ketakutan karyawan.', 'd:...rasanya gimana, Pak?', 'z:Pahit. Seperti kopi.'],
+  },
+  {
+    t: 'Laporan ke Atas', k: 'IF + SUM', by: 'zainul',
+    g: 'Di B7: jika total kejadian > 30 tulis "LAPOR", selain itu "AMAN".',
+    d: [['Lantai', 'Kejadian'], ['Lobi', 3], ['Lantai 2', 5], ['Lantai 3', 19], ['Gudang', 6], ['Basement', 0], ['Status', null]], w: [1.2, 1],
+    s: { B7: '=IF(SUM(B2:B6)>30,"LAPOR","AMAN")' },
+    i: ['z:Rekap kejadian aneh bulan ini. Jika lebih dari 30... kita lapor ke direksi.', 'd:Direksinya kan Bapak.', 'z:Direksi di atas saya. Jauh di atas.'],
+    v: ['z:33. LAPOR.', 'N:Lampu padam. Saat menyala lagi, ada catatan di meja Suci: "BASEMENT. BESOK. — Z"', 'd:Saya cuti besok.', 'r:Cutimu ditolak, Dimas.'],
+  },
+];

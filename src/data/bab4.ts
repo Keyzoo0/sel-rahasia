@@ -1,0 +1,88 @@
+// Bab 4 · Absen Para Arwah — fungsi teks.
+// Author : Zainul - Engineer PT. Elmecon Multikencana
+import type { Def } from './kit';
+
+export const BAB4: Def[] = [
+  {
+    t: 'Nama Berteriak', k: 'UPPER',
+    g: 'B2 = nama di A2 dalam huruf KAPITAL semua. Isi ↓ sampai B6.',
+    d: [['Nama', 'KAPITAL'], ['ratna'], ['dimas'], ['jaya'], ['rudi'], ['suci']], w: [1, 1.2],
+    s: { B2: '=UPPER(A2)' }, fill: 'B2:B6',
+    i: ['n:Bab 4. Daftar absen lama ditemukan di laci meja Pak Zainul. Semua nama ditulis huruf kecil.', 'z:Saya dulu malas tekan Shift. Sekarang saya ingin semua nama BERTERIAK.'],
+    v: ['z:Lebih baik. Nama itu harus tegas. Seperti teriakan di lorong gelap.', 'd:Pak, kita bisa nggak bahas lorong gelap?'],
+  },
+  {
+    t: 'Nama yang Sopan', k: 'PROPER',
+    g: 'B2 = nama di A2 dengan Huruf Awal Kapital. Isi ↓ sampai B6.',
+    d: [['Nama Asli', 'Rapi'], ['BUDI SANTOSO'], ['siti AMINAH'], ['tono wijaya'], ['LINA marlina'], ['eko PRASETYO']], w: [1.3, 1.3],
+    s: { B2: '=PROPER(A2)' }, fill: 'B2:B6',
+    i: ['r:Ini data karyawan dari sistem lama. Hurufnya berantakan.', 'r:PROPER membuat Huruf Awal Kapital. Seperti nama di undangan.'],
+    v: ['r:Jauh lebih sopan.', 'z:Undangan... saya tidak pernah diundang ke acara kantor sejak 2019.', 'j:Kami takut Bapak datang, Pak.', 'z:Saya akan datang. Dengan atau tanpa undangan.'],
+  },
+  {
+    t: 'Spasi Hantu', k: 'TRIM',
+    g: 'B2 = isi A2 tanpa spasi berlebih. Isi ↓ sampai B5.',
+    d: [['Kotor', 'Bersih'], ['  Kabel   HDMI '], [' Printer  Laser'], ['Lampu    Darurat '], ['   Garam   Kasar']], w: [1.4, 1.3],
+    s: { B2: '=TRIM(A2)' }, fill: 'B2:B5',
+    i: ['d:Data barang ini penuh spasi aneh. VLOOKUP saya gagal terus gara-gara ini.', 'z:Spasi itu saya. Saya suka bersembunyi di antara kata.', 'r:TRIM membuang spasi di depan, belakang, dan yang dobel.'],
+    v: ['d:Bersih! Sekarang VLOOKUP-nya jalan.', 'z:Kalian mengusir saya dari spasi. Tidak apa-apa. Masih ada sel kosong.'],
+  },
+  {
+    t: 'Kode Gudang', k: 'LEFT',
+    g: 'B2 = 3 huruf pertama dari kode di A2. Isi ↓ sampai B6.',
+    d: [['Kode', 'Gudang'], ['JKT-0912'], ['SBY-1120'], ['BDG-0045'], ['JKT-0777'], ['MLG-0013']], w: [1.3, 1],
+    s: { B2: '=LEFT(A2,3)' }, fill: 'B2:B6',
+    i: ['r:Tiga huruf depan kode barang menunjukkan gudang asalnya.', 'r:LEFT(teks, 3) mengambil 3 huruf dari kiri.'],
+    v: ['r:Dua dari Jakarta. Satu dari Malang.', 'z:MLG-0013. Angka 13. Barang itu dikirim ke saya. Dari Malang. Isinya... bakso.', 'j:Bakso buat hantu, Pak?', 'z:Hantu juga lapar, Jaya.'],
+  },
+  {
+    t: 'Nomor Urut', k: 'RIGHT',
+    g: 'B2 = 4 karakter terakhir dari kode di A2. Isi ↓ sampai B6.',
+    d: [['Kode', 'Nomor'], ['JKT-0912'], ['SBY-1120'], ['BDG-0045'], ['JKT-0777'], ['MLG-0013']], w: [1.3, 1],
+    s: { B2: '=RIGHT(A2,4)' }, fill: 'B2:B6',
+    i: ['d:Sekarang ambil nomornya. Empat digit paling kanan.', 'z:Seperti saya mengambil semangat karyawan. Dari kanan. Pelan-pelan.'],
+    v: ['d:Nomornya ketemu. 0777... angka cantik.', 'z:Angka keberuntungan. Saya meninggal di tanggal 7, bulan 7, jam 7 malam. Tidak beruntung.'],
+  },
+  {
+    t: 'Kode Tengah', k: 'MID',
+    g: 'B2 = 2 karakter mulai dari karakter ke-5 di A2 (bulan). Isi ↓ sampai B5.',
+    d: [['Kode', 'Bulan'], ['INV-07-19'], ['INV-12-19'], ['INV-03-20'], ['INV-07-21']], w: [1.3, 1],
+    s: { B2: '=MID(A2,5,2)' }, fill: 'B2:B5',
+    h: 'MID(teks, mulai, jumlah). Hitung posisinya: I=1, N=2, V=3, -=4, angka bulan mulai ke-5.',
+    i: ['r:Nomor invoice ini berisi bulan di tengah. Ambil dua digitnya.', 'r:MID(teks, posisi mulai, berapa huruf).'],
+    v: ['r:Juli, Desember, Maret, Juli.', 'z:Juli 2019. Bulan saya. Invoice terakhir yang saya tanda tangani.', 'n:Kertas invoice di meja Suci tiba-tiba basah. Seperti ditetesi air mata.'],
+  },
+  {
+    t: 'Password Terlalu Pendek', k: 'LEN',
+    g: 'B2 = jumlah karakter password di A2. Isi ↓ sampai B6.',
+    d: [['Password', 'Panjang'], ['admin'], ['zainul2019'], ['1234'], ['JanganLihatKebelakang'], ['ratna_galak']], w: [1.6, 0.9],
+    s: { B2: '=LEN(A2)' }, fill: 'B2:B6',
+    i: ['d:Audit keamanan! Saya harus cek panjang password semua akun.', 'd:Minimal 8 karakter. Yang kurang harus diganti.', 'r:"ratna_galak" itu bukan password saya.', 'd:...itu password saya, Bu. Untuk akun Ibu. Maaf.'],
+    v: ['d:"admin" dan "1234" harus diganti.', 'z:"JanganLihatKebelakang". 21 karakter. Password saya. Kuat, bukan?', 'd:Bapak... masih login?!'],
+  },
+  {
+    t: 'Nama Lengkap', k: '& (gabung teks)',
+    g: 'C2 = nama depan + spasi + nama belakang. Isi ↓ sampai C5.',
+    d: [['Depan', 'Belakang', 'Lengkap'], ['Suci', 'Maharani'], ['Ratna', 'Dewi'], ['Dimas', 'Pratama'], ['Jaya', 'Kusuma']], w: [0.9, 1.1, 1.6],
+    s: { C2: '=A2&" "&B2' }, fill: 'C2:C5',
+    h: 'Tanda & menyambung teks. Spasinya juga harus disambung: =A2&" "&B2.',
+    i: ['r:Buat nama lengkap untuk kartu karyawan baru.', 'r:Tanda & menyambung teks. Jangan lupa spasi di tengahnya, dalam kutip.'],
+    v: ['r:Suci Maharani. Kartu karyawanmu jadi besok.', 'z:Saya juga mau kartu baru. Zainul... Almarhum.', 'r:Tidak ada kolom gelar "Almarhum", Pak.'],
+  },
+  {
+    t: 'Email Kantor', k: 'LOWER + &',
+    g: 'B2 = nama di A2 huruf kecil + "@sentosa.id". Isi ↓ sampai B5.',
+    d: [['Nama', 'Email'], ['Suci'], ['Ratna'], ['Dimas'], ['Jaya']], w: [0.8, 1.9],
+    s: { B2: '=LOWER(A2)&"@sentosa.id"' }, fill: 'B2:B5',
+    i: ['d:Saya bikin email kantor. Formatnya: nama huruf kecil, lalu @sentosa.id.', 'z:Email saya zainul@sentosa.id masih aktif. Kotak masuknya penuh. 7 tahun.', 'd:Pak, saya bisa hapus spamnya...', 'z:Jangan. Itu semua ucapan belasungkawa. Saya baca satu-satu.'],
+    v: ['d:Selesai. suci@sentosa.id siap dipakai.', 'z:Akan saya kirimi email selamat datang. Jam 00.00.'],
+  },
+  {
+    t: 'Kartu Kembar', k: 'LEFT, RIGHT, UPPER, &', by: 'zainul',
+    g: 'C2 = 3 huruf depan nama (kapital) + "-" + 2 digit terakhir NIK. Isi ↓ sampai C5.',
+    d: [['Nama', 'NIK', 'Kode'], ['rudi', '310707'], ['tono', '320513'], ['zaki', '330707'], ['wati', '350921']], w: [0.9, 1.1, 1.1],
+    s: { C2: '=UPPER(LEFT(A2,3))&"-"&RIGHT(B2,2)' }, fill: 'C2:C5',
+    i: ['z:Kode kartu akses dibuat dari nama dan NIK. Buat ulang semuanya. Ada yang... janggal.', 'r:Gabungkan beberapa fungsi. Kerjakan pelan-pelan dari dalam ke luar.'],
+    v: ['z:RUD-07. ZAK-07. Dua orang dengan akhiran 07.', 'z:Kartu K-07 bisa dibuat oleh siapa saja yang tahu pola ini. Rudi... atau Zaki.', 'N:Di lantai atas, terdengar laci dibanting. Seseorang sedang mencari kunci.', 'd:Bab berikutnya... lemari kunci. Saya pamit.'],
+  },
+];
